@@ -1,0 +1,17 @@
+services:
+  voice-assistant:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PYTHON_VERSION: 3.11.6
+    container_name: acmemotors-region_backend
+    ports:
+      - "9001:9001"   # external:internal (works only if Flask runs on 9001 inside container)
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+      - FLASK_PORT=9001
+      - LIVEKIT_API_KEY=${LIVEKIT_API_KEY}
+      - LIVEKIT_API_SECRET=${LIVEKIT_API_SECRET}
+    user: "10001"
